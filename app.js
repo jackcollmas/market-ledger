@@ -605,6 +605,11 @@ function setupPWA() {
 
   let deferred = null;
   const installBtn = $('#installBtn');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    installBtn.hidden = true;
+    return;
+  }
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferred = e;
