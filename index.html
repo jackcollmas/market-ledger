@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#12161c" />
+  <meta name="description" content="A simple ledger to track what every market customer owes you." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="public/favicon.png" />
+  <link rel="apple-touch-icon" href="public/favicon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ledger" />
+  <title>Market Ledger</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <img src="public/favicon.png" alt="Market Ledger" class="brand__logo" />
+          <span class="brand__name">Market Ledger</span>
+        </div>
+        <div class="hero__actions">
+          <button class="ghost-btn" id="installBtn" hidden>
+            <i class="fa-solid fa-download"></i><span>Install</span>
+          </button>
+          <button class="ghost-btn" id="menuBtn" aria-label="Menu">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero__total">
+        <span class="hero__label">Total owed to you</span>
+        <span class="hero__amount" id="grandTotal">$0</span>
+        <div class="hero__meta">
+          <span id="customerCount">0 customers</span>
+          <span class="dot"></span>
+          <span id="owingCount">0 owing</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <label class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="search" placeholder="Search a customer" autocomplete="off" />
+      </label>
+      <select id="sortSelect" class="select" aria-label="Sort customers">
+        <option value="owed">Most owed</option>
+        <option value="name">Name (A-Z)</option>
+        <option value="recent" selected>Recently added</option>
+      </select>
+    </div>
+
+    <main class="list" id="list" aria-live="polite"></main>
+
+    <button class="fab" id="addCustomerBtn">
+      <i class="fa-solid fa-user-plus"></i><span>Add customer</span>
+    </button>
+  </div>
+
+  <!-- Customer detail sheet -->
+  <div class="overlay" id="detailOverlay" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <button type="button" class="sheet__close" id="detailClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="detail-head">
+        <span class="avatar avatar--lg" id="detailAvatar"></span>
+        <div class="detail-head__text">
+          <h2 id="detailName"></h2>
+          <span class="detail-head__sub" id="detailSub"></span>
+        </div>
+      </div>
+
+      <div class="balance-card">
+        <span class="balance-card__label">Balance owed</span>
+        <span class="balance-card__value" id="detailBalance"></span>
+      </div>
+
+      <form class="entry-form" id="entryForm">
+        <div class="segmented-row">
+          <div class="segmented" role="tablist">
+            <button type="button" class="segmented__opt is-active" data-type="charge"><i class="fa-solid fa-arrow-down"></i> Charge</button>
+            <button type="button" class="segmented__opt" data-type="payment"><i class="fa-solid fa-arrow-up"></i> Payment</button>
+          </div>
+          <button type="button" class="calc-trigger-btn" id="calcTriggerBtn" aria-label="Open calculator" title="Calculator">
+            <i class="fa-solid fa-calculator"></i>
+          </button>
+        </div>
+        <div class="entry-form__row">
+          <label class="field field--amount">
+            <span>Amount</span>
+            <input type="number" id="entryAmount" inputmode="decimal" step="any" min="0" placeholder="0" required />
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="entryDate" required />
+          </label>
+        </div>
+        <div class="quick-note-row" id="quickNoteRow">
+          <input type="text" id="quickQty" list="quickQtyList" class="select quick-note__select" placeholder="Qty" aria-label="Quantity" autocomplete="off" />
+          <datalist id="quickQtyList">
+            <option value="1/4">
+            <option value="1/2">
+            <option value="1">
+            <option value="1 1/4">
+            <option value="1 1/2">
+            <option value="2">
+            <option value="2 1/4">
+            <option value="2 1/2">
+            <option value="3">
+            <option value="3 1/4">
+            <option value="3 1/2">
+            <option value="4">
+            <option value="4 1/4">
+            <option value="4 1/2">
+            <option value="5">
+          </datalist>
+          <select id="quickItem" class="select quick-note__select" aria-label="Item">
+            <option value="">Item</option>
+            <option value="oil">Oil</option>
+            <option value="egusi">Egusi</option>
+          </select>
+          <select id="quickEgusiType" class="select quick-note__select" aria-label="Egusi type" hidden>
+            <option value="">Type</option>
+            <option value="white">White</option>
+            <option value="buga">Buga</option>
+            <option value="hausa white">Hausa white</option>
+          </select>
+        </div>
+        <div class="payment-method-row" id="paymentMethodRow" hidden>
+          <span class="payment-method__label">Paid via</span>
+          <div class="segmented segmented--sm" role="group" aria-label="Payment method">
+            <button type="button" class="pay-method__opt is-active" data-method="Cash"><i class="fa-solid fa-money-bill-wave"></i> Cash</button>
+            <button type="button" class="pay-method__opt" data-method="Transfer"><i class="fa-solid fa-building-columns"></i> Transfer</button>
+          </div>
+        </div>
+        <label class="field">
+          <span>Note (optional)</span>
+          <input type="text" id="entryNote" placeholder="e.g. 1/2 egusi (white)" autocomplete="off" />
+        </label>
+        <button type="submit" class="primary-btn" id="entrySubmitBtn"><i class="fa-solid fa-plus"></i> Add to ledger</button>
+      </form>
+
+      <div class="history">
+        <div class="history__head">
+          <h3>History</h3>
+          <span id="historyCount"></span>
+        </div>
+        <ul class="history__list" id="historyList"></ul>
+      </div>
+
+      <div class="sheet__footer">
+        <button class="danger-btn" id="deleteCustomerBtn"><i class="fa-solid fa-trash-can"></i> Delete customer</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Add customer modal -->
+  <div class="overlay" id="addOverlay" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <button type="button" class="sheet__close" id="addClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="addTitle" class="dialog__title">New customer</h2>
+      <form id="addForm">
+        <label class="field">
+          <span>Customer name</span>
+          <input type="text" id="newName" placeholder="e.g. Mama Ifechi" autocomplete="off" required />
+        </label>
+        <div class="entry-form__row">
+          <label class="field field--amount">
+            <span>Owes now (optional)</span>
+            <input type="number" id="newAmount" inputmode="decimal" step="any" min="0" placeholder="0" />
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="newDate" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Note (optional)</span>
+          <input type="text" id="newNote" placeholder="What did they take?" autocomplete="off" />
+        </label>
+        <button type="submit" class="primary-btn"><i class="fa-solid fa-user-plus"></i> Add customer</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Confirmation modal -->
+  <div class="overlay" id="confirmOverlay" hidden>
+    <section class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="confirm__icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h2 id="confirmTitle" class="confirm__title">Clear all data?</h2>
+      <p class="confirm__msg">This permanently deletes every customer and all of their ledger entries. You can still undo it right after.</p>
+      <div class="confirm__actions">
+        <button type="button" class="ghost-btn ghost-btn--surface" id="confirmCancel">Cancel</button>
+        <button type="button" class="danger-btn" id="confirmOk">Yes, clear everything</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Calculator modal -->
+  <div class="overlay" id="calcOverlay" hidden>
+    <section class="dialog calc-dialog" role="dialog" aria-modal="true" aria-labelledby="calcTitle">
+      <button type="button" class="sheet__close" id="calcClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="calcTitle" class="dialog__title">Calculator</h2>
+      <div class="calc__display" id="calcDisplay">0</div>
+      <div class="calc__grid" id="calcGrid">
+        <button type="button" class="calc__btn calc__btn--fn" data-calc="clear">C</button>
+        <button type="button" class="calc__btn calc__btn--fn" data-calc="back"><i class="fa-solid fa-delete-left"></i></button>
+        <button type="button" class="calc__btn calc__btn--op" data-calc="/">÷</button>
+        <button type="button" class="calc__btn calc__btn--op" data-calc="*">×</button>
+
+        <button type="button" class="calc__btn" data-calc="7">7</button>
+        <button type="button" class="calc__btn" data-calc="8">8</button>
+        <button type="button" class="calc__btn" data-calc="9">9</button>
+        <button type="button" class="calc__btn calc__btn--op" data-calc="-">−</button>
+
+        <button type="button" class="calc__btn" data-calc="4">4</button>
+        <button type="button" class="calc__btn" data-calc="5">5</button>
+        <button type="button" class="calc__btn" data-calc="6">6</button>
+        <button type="button" class="calc__btn calc__btn--op" data-calc="+">+</button>
+
+        <button type="button" class="calc__btn" data-calc="1">1</button>
+        <button type="button" class="calc__btn" data-calc="2">2</button>
+        <button type="button" class="calc__btn" data-calc="3">3</button>
+        <button type="button" class="calc__btn calc__btn--eq" data-calc="=">=</button>
+
+        <button type="button" class="calc__btn calc__btn--zero" data-calc="0">0</button>
+        <button type="button" class="calc__btn" data-calc=".">.</button>
+        <button type="button" class="calc__btn calc__btn--use" id="calcUseBtn">Use</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Menu popover -->
+  <div class="menu" id="menu" hidden>
+    <button id="exportBtn"><i class="fa-solid fa-file-export"></i> Export backup</button>
+    <button id="importBtn"><i class="fa-solid fa-file-import"></i> Import backup</button>
+    <button id="autoBackupBtn"><i class="fa-solid fa-clock-rotate-left"></i> <span id="autoBackupLabel">Auto-backup: On</span></button>
+    <button id="clearBtn" class="menu__danger"><i class="fa-solid fa-eraser"></i> Clear all data</button>
+    <input type="file" id="importFile" accept="application/json" hidden />
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
