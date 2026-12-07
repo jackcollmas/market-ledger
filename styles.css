@@ -810,3 +810,53 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--text, #f5f7fa);
   background: rgba(255,255,255,0.08);
 }
+
+/* Ensure HTML hidden attribute always wins over display:flex/grid */
+[hidden] {
+  display: none !important;
+}
+
+/* Editable balance card */
+.balance-card__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.balance-card__edit {
+  background: transparent;
+  border: 0;
+  color: var(--muted, #94a3b8);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.balance-card__edit:hover {
+  color: var(--text, #f5f7fa);
+  background: rgba(255,255,255,0.08);
+}
+.balance-edit-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+.balance-edit-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(255,255,255,0.12));
+  background: var(--bg, #0d1117);
+  color: var(--text, #f5f7fa);
+  font-size: 1rem;
+}
+
+/* Calculator full-width Use button */
+.calc__btn--dot {
+  grid-column: span 2;
+}
+.calc__use-btn {
+  width: 100%;
+  margin-top: 10px;
+}

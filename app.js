@@ -187,6 +187,7 @@ function renderDetail() {
   const balEl = $('#detailBalance');
   balEl.textContent = owed ? money(bal) : (bal < 0 ? `${money(bal)} credit` : money(0));
   balEl.className = 'balance-card__value ' + (owed ? 'is-owed' : 'is-clear');
+  $('#balanceEditRow').hidden = true;
 
   const list = $('#historyList');
   list.innerHTML = '';
@@ -467,7 +468,42 @@ function wire() {
     if (b) deleteEntry(ui.openId, b.dataset.entry);
   });
 
-  // delete customer (with confirmation)
+  // edit balance owed directly
+  $('#editBalanceBtn').addEventListener('click', () => {
+    const c = state.customers.find((x) => x.id === ui.openId);
+    if (!c) return;
+    $('#balanceEditInput').value = balanceOf(c);
+    $('#balanceEditRow').hidden = false;
+    $('#balanceEditInput').focus();
+  });
+
+  $('#balanceCancelBtn').addEventListener('click', () => {
+    $('#balanceEditRow').hidden = true;
+  });
+
+  $('#balanceSaveBtn').addEventListener('click', () => {
+    const c = state.customers.find((x) => x.id === ui.openId);
+    if (!c) return;
+    const newBal = Number($('#balanceEditInput').value);
+    if (!Number.isFinite(newBal)) { toast('Enter a valid amount', { danger: true }); return; }
+    const oldBal = balanceOf(c);
+    const diff = Math.round((newBal - oldBal) * 100) / 100;
+    if (diff === 0) { $('#balanceEditRow').hidden = true; return; }
+    const signStr = diff > 0 ? `+${money(diff)}` : `−${money(Math.abs(diff))}`;
+    c.entries.push({
+      id: uid(),
+      type: diff > 0 ? 'charge' : 'payment',
+      amount: Math.abs(diff),
+      date: todayISO(),
+      time: nowTime(),
+      note: `Edited from ${money(oldBal)} to ${money(newBal)} (${signStr})`,
+      edited: true,
+    });
+    save();
+    render();
+    renderDetail();
+    toast('Balance updated');
+  });
   let pendingConfirm = null;
   $('#deleteCustomerBtn').addEventListener('click', () => {
     const c = state.customers.find((x) => x.id === ui.openId);

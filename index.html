@@ -81,7 +81,17 @@
 
       <div class="balance-card">
         <span class="balance-card__label">Balance owed</span>
-        <span class="balance-card__value" id="detailBalance"></span>
+        <div class="balance-card__row">
+          <span class="balance-card__value" id="detailBalance"></span>
+          <button type="button" class="balance-card__edit" id="editBalanceBtn" aria-label="Edit balance" title="Edit balance">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+        </div>
+        <div class="balance-edit-row" id="balanceEditRow" hidden>
+          <input type="number" id="balanceEditInput" inputmode="decimal" step="any" placeholder="New balance" />
+          <button type="button" class="primary-btn" id="balanceSaveBtn">Save</button>
+          <button type="button" class="ghost-btn ghost-btn--surface" id="balanceCancelBtn">Cancel</button>
+        </div>
       </div>
 
       <form class="entry-form" id="entryForm">
@@ -233,9 +243,9 @@
         <button type="button" class="calc__btn calc__btn--eq" data-calc="=">=</button>
 
         <button type="button" class="calc__btn calc__btn--zero" data-calc="0">0</button>
-        <button type="button" class="calc__btn" data-calc=".">.</button>
-        <button type="button" class="calc__btn calc__btn--use" id="calcUseBtn">Use</button>
+        <button type="button" class="calc__btn calc__btn--dot" data-calc=".">.</button>
       </div>
+      <button type="button" class="primary-btn calc__use-btn" id="calcUseBtn">Use</button>
     </section>
   </div>
 
