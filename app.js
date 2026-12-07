@@ -70,59 +70,8 @@ function load() {
       if (parsed && Array.isArray(parsed.customers)) { state = parsed; return; }
     }
   } catch (e) { /* ignore */ }
-  state = { version: 1, customers: seedCustomers() };
+  state = { version: 1, customers: [] };
   save();
-}
-
-/* ============================================================
-   Seed data (loaded once on first run)
-   ============================================================ */
-function seedCustomers() {
-  const d = todayISO();
-  const mk = (name, charges, payments = [], notes = {}) => {
-    const entries = [];
-    charges.forEach((amt, i) => {
-      if (amt == null) return;
-      entries.push({ id: uid(), type: 'charge', amount: Number(amt), date: d, note: notes[i] || '' });
-    });
-    payments.forEach((amt) => {
-      if (amt == null) return;
-      entries.push({ id: uid(), type: 'payment', amount: Number(amt), date: d, note: 'part payment' });
-    });
-    return { id: uid(), name, createdAt: d, entries };
-  };
-
-  return [
-    mk('Mama Ifechi', [6500, 7650, 2200], [], { 0: 'Ukwani' }),
-    mk('Mama Reuben', [4800]),
-    mk('Shop Rite', [700, 500]),
-    mk('Igbo', [35, 51, 51, 22], [15, 17]),
-    mk('Mama Joy', [28000]),
-    mk('Mama Yoma', [45, 1000]),
-    mk('Mama Power', [30, 8]),
-    mk('Mama Miracle', [8, 18, 17]),
-    mk('Engine', [9.5]),
-    mk('Mama Favour', [4500, 500]),
-    mk('Mama Bela', [3000]),
-    mk('Mama Ghenero', [5200]),
-    mk('Mama Wealth', [2000]),
-    mk('Promise', []),
-    mk('Mama Shine', [2000]),
-    mk('Mama Ajiri', []),
-    mk('Ada', [2750, 5000]),
-    mk('Mom Muna', []),
-    mk('Mom Nurse', []),
-    mk('Mama Chioma', [35000]),
-    mk('Ruth', [500]),
-    mk('Mom Christabel', [16, 7.5, 2500]),
-    mk('Calabar', []),
-    mk('Madam Egg', [5500]),
-    mk('Faith', [18000, 1000]),
-    mk('Tina', [21, 1100]),
-    mk('Maama', [400]),
-    mk('Mama Daniel', [20.3], [4]),
-    mk('Sis Anna', [35]),
-  ];
 }
 
 /* ============================================================
