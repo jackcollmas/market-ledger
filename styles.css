@@ -967,3 +967,12 @@ input[type="number"] {
 .entry--extra .entry__amount {
   color: #facc15;
 }
+
+.hero__extra {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #facc15;
+  margin-top: 2px;
+}

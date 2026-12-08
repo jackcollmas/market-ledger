@@ -83,9 +83,17 @@ function load() {
 function render() {
   const customers = state.customers;
   const grand = customers.reduce((sum, c) => sum + Math.max(balanceOf(c), 0), 0);
+  const totalExtra = customers.reduce((sum, c) => sum + (c.extra || 0), 0);
   const owing = customers.filter((c) => balanceOf(c) > 0).length;
 
   $('#grandTotal').textContent = money(grand);
+  const extraEl = $('#grandExtra');
+  if (totalExtra > 0) {
+    extraEl.textContent = money(totalExtra);
+    extraEl.hidden = false;
+  } else {
+    extraEl.hidden = true;
+  }
   $('#customerCount').textContent = `${customers.length} customer${customers.length === 1 ? '' : 's'}`;
   $('#owingCount').textContent = `${owing} owing`;
 
@@ -154,7 +162,7 @@ function cardEl(c) {
       <span class="card__sub">${count ? `${count} entr${count === 1 ? 'y' : 'ies'} · last ${prettyDate(lastActivity(c))}` : 'No records yet'}</span>
     </span>
     <span class="card__right">
-      ${(c.extra || 0) > 0 ? `<span class="extra-pill">Extra ${money(c.extra)}</span>` : ''}
+      ${(c.extra || 0) > 0 ? `<span class="extra-pill">${money(c.extra)}</span>` : ''}
       <span class="card__amount ${owed ? 'is-owed' : 'is-clear'}">${owed ? money(bal) : 'Settled'}</span>
       <i class="fa-solid fa-chevron-right card__chev"></i>
     </span>`;
