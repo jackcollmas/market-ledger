@@ -906,3 +906,18 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--text, #f5f7fa);
   font-size: 0.95rem;
 }
+
+/* Fix balance-card wrapping when editing */
+.balance-card {
+  flex-wrap: wrap;
+}
+.balance-edit-row {
+  flex-basis: 100%;
+  width: 100%;
+}
+.balance-edit-row .primary-btn,
+.balance-edit-row .ghost-btn {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 8px 14px;
+}
