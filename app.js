@@ -5,6 +5,7 @@
    ============================================================ */
 const CURRENCY = '₦';          // change this one symbol to switch currency
 const STORAGE_KEY = 'market-ledger:v1';
+const APP_PIN = '2580';
 const AUTO_BACKUP_KEY = 'market-ledger:auto-backup-enabled';
 const LAST_BACKUP_KEY = 'market-ledger:last-auto-backup';
 
@@ -839,8 +840,49 @@ function setupPWA() {
 }
 
 /* ============================================================
+   PIN Lock
+   ============================================================ */
+function setupPinLock() {
+  const overlay = $('#pinOverlay');
+  const dots = document.querySelectorAll('#pinDots span');
+  const errEl = $('#pinError');
+  let entered = '';
+
+  function renderDots() {
+    dots.forEach((d, i) => d.classList.toggle('is-filled', i < entered.length));
+  }
+
+  $('#pinPad').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pin]');
+    if (!btn) return;
+    const val = btn.dataset.pin;
+    errEl.hidden = true;
+
+    if (val === 'clear') {
+      entered = '';
+    } else if (val === 'back') {
+      entered = entered.slice(0, -1);
+    } else if (entered.length < 4) {
+      entered += val;
+    }
+    renderDots();
+
+    if (entered.length === 4) {
+      if (entered === APP_PIN) {
+        overlay.hidden = true;
+      } else {
+        errEl.hidden = false;
+        entered = '';
+        setTimeout(renderDots, 250);
+      }
+    }
+  });
+}
+
+/* ============================================================
    Boot
    ============================================================ */
+setupPinLock();
 load();
 wire();
 render();

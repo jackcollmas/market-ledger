@@ -19,6 +19,32 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- PIN Lock Screen -->
+  <div class="pin-overlay" id="pinOverlay">
+    <div class="pin-card">
+      <img src="public/favicon.png" alt="Market Ledger" class="pin-logo" />
+      <h1 class="pin-title">Enter PIN</h1>
+      <div class="pin-dots" id="pinDots">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="pin-error" id="pinError" hidden>Incorrect PIN</p>
+      <div class="pin-pad" id="pinPad">
+        <button type="button" class="pin-btn" data-pin="1">1</button>
+        <button type="button" class="pin-btn" data-pin="2">2</button>
+        <button type="button" class="pin-btn" data-pin="3">3</button>
+        <button type="button" class="pin-btn" data-pin="4">4</button>
+        <button type="button" class="pin-btn" data-pin="5">5</button>
+        <button type="button" class="pin-btn" data-pin="6">6</button>
+        <button type="button" class="pin-btn" data-pin="7">7</button>
+        <button type="button" class="pin-btn" data-pin="8">8</button>
+        <button type="button" class="pin-btn" data-pin="9">9</button>
+        <button type="button" class="pin-btn pin-btn--fn" data-pin="clear">C</button>
+        <button type="button" class="pin-btn" data-pin="0">0</button>
+        <button type="button" class="pin-btn pin-btn--fn" data-pin="back"><i class="fa-solid fa-delete-left"></i></button>
+      </div>
+    </div>
+  </div>
+
   <div class="app">
     <header class="hero">
       <div class="hero__top">
