@@ -5,12 +5,14 @@
       "id": "imp_1",
       "name": "MAMA IFECHI",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": []
     },
     {
       "id": "imp_5",
       "name": "UKWANI",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
           "id": "imp_2",
@@ -39,6 +41,7 @@
       "id": "imp_7",
       "name": "MAMA REUBEN",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
           "id": "imp_6",
@@ -53,6 +56,7 @@
       "id": "imp_a",
       "name": "SHOP RITE",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
           "id": "imp_8",
@@ -71,40 +75,35 @@
       ]
     },
     {
-      "id": "imp_d",
+      "id": "imp_c",
       "name": "IGBO",
       "createdAt": "2026-12-08",
+      "extra": 22000,
       "entries": [
         {
           "id": "imp_b",
           "type": "charge",
-          "amount": 54,
-          "date": "2026-12-08",
-          "note": ""
-        },
-        {
-          "id": "imp_c",
-          "type": "charge",
-          "amount": 22,
+          "amount": 54000,
           "date": "2026-12-08",
           "note": ""
         }
       ]
     },
     {
-      "id": "imp_g",
+      "id": "imp_f",
       "name": "MAMA JOY",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
-          "id": "imp_e",
+          "id": "imp_d",
           "type": "charge",
-          "amount": 10,
+          "amount": 10000,
           "date": "2026-12-08",
           "note": ""
         },
         {
-          "id": "imp_f",
+          "id": "imp_e",
           "type": "charge",
           "amount": 18000,
           "date": "2026-12-08",
@@ -113,42 +112,66 @@
       ]
     },
     {
-      "id": "imp_k",
+      "id": "imp_i",
       "name": "MAMA YOMA",
       "createdAt": "2026-12-08",
+      "extra": 1000,
       "entries": [
+        {
+          "id": "imp_g",
+          "type": "charge",
+          "amount": 29000,
+          "date": "2026-12-08",
+          "note": ""
+        },
         {
           "id": "imp_h",
           "type": "charge",
-          "amount": 29,
-          "date": "2026-12-08",
-          "note": ""
-        },
-        {
-          "id": "imp_i",
-          "type": "charge",
-          "amount": 16,
-          "date": "2026-12-08",
-          "note": ""
-        },
-        {
-          "id": "imp_j",
-          "type": "charge",
-          "amount": 1000,
+          "amount": 16000,
           "date": "2026-12-08",
           "note": ""
         }
       ]
     },
     {
-      "id": "imp_m",
+      "id": "imp_k",
       "name": "MAMA Power",
       "createdAt": "2026-12-08",
+      "extra": 0,
+      "entries": [
+        {
+          "id": "imp_j",
+          "type": "charge",
+          "amount": 28000,
+          "date": "2026-12-08",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "imp_o",
+      "name": "MAMA MIRACLE",
+      "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
           "id": "imp_l",
           "type": "charge",
-          "amount": 28,
+          "amount": 8000,
+          "date": "2026-12-08",
+          "note": ""
+        },
+        {
+          "id": "imp_m",
+          "type": "charge",
+          "amount": 18000,
+          "date": "2026-12-08",
+          "note": ""
+        },
+        {
+          "id": "imp_n",
+          "type": "charge",
+          "amount": 17000,
           "date": "2026-12-08",
           "note": ""
         }
@@ -156,60 +179,34 @@
     },
     {
       "id": "imp_q",
-      "name": "MAMA MIRACLE",
+      "name": "ENGINE",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
-        {
-          "id": "imp_n",
-          "type": "charge",
-          "amount": 8,
-          "date": "2026-12-08",
-          "note": ""
-        },
-        {
-          "id": "imp_o",
-          "type": "charge",
-          "amount": 18,
-          "date": "2026-12-08",
-          "note": ""
-        },
         {
           "id": "imp_p",
           "type": "charge",
-          "amount": 17,
+          "amount": 9500,
           "date": "2026-12-08",
           "note": ""
         }
       ]
     },
     {
-      "id": "imp_s",
-      "name": "ENGINE",
+      "id": "imp_t",
+      "name": "Mama Favour",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
           "id": "imp_r",
-          "type": "charge",
-          "amount": 9.5,
-          "date": "2026-12-08",
-          "note": ""
-        }
-      ]
-    },
-    {
-      "id": "imp_v",
-      "name": "Mama Favour",
-      "createdAt": "2026-12-08",
-      "entries": [
-        {
-          "id": "imp_t",
           "type": "charge",
           "amount": 4500,
           "date": "2026-12-08",
           "note": ""
         },
         {
-          "id": "imp_u",
+          "id": "imp_s",
           "type": "charge",
           "amount": 500,
           "date": "2026-12-08",
@@ -218,12 +215,13 @@
       ]
     },
     {
-      "id": "imp_x",
+      "id": "imp_v",
       "name": "MAMA BELA",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
-          "id": "imp_w",
+          "id": "imp_u",
           "type": "charge",
           "amount": 3000,
           "date": "2026-12-08",
@@ -232,23 +230,39 @@
       ]
     },
     {
-      "id": "imp_z",
+      "id": "imp_w",
       "name": "MAMA GHENERO",
       "createdAt": "2026-12-08",
+      "extra": 5200,
+      "entries": []
+    },
+    {
+      "id": "imp_y",
+      "name": "MAMA WEALTH",
+      "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
-          "id": "imp_y",
+          "id": "imp_x",
           "type": "charge",
-          "amount": 5200,
+          "amount": 2000,
           "date": "2026-12-08",
           "note": ""
         }
       ]
     },
     {
-      "id": "imp_11",
-      "name": "MAMA WEALTH",
+      "id": "imp_z",
+      "name": "PROMISE",
       "createdAt": "2026-12-08",
+      "extra": 0,
+      "entries": []
+    },
+    {
+      "id": "imp_11",
+      "name": "MAMA SHINE",
+      "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
           "id": "imp_10",
@@ -261,44 +275,26 @@
     },
     {
       "id": "imp_12",
-      "name": "PROMISE",
+      "name": "MAMA AJIRI",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": []
-    },
-    {
-      "id": "imp_14",
-      "name": "MAMA SHINE",
-      "createdAt": "2026-12-08",
-      "entries": [
-        {
-          "id": "imp_13",
-          "type": "charge",
-          "amount": 2000,
-          "date": "2026-12-08",
-          "note": ""
-        }
-      ]
     },
     {
       "id": "imp_15",
-      "name": "MAMA AJIRI",
-      "createdAt": "2026-12-08",
-      "entries": []
-    },
-    {
-      "id": "imp_18",
       "name": "ADA",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
-          "id": "imp_16",
+          "id": "imp_13",
           "type": "charge",
           "amount": 2750,
           "date": "2026-12-08",
           "note": ""
         },
         {
-          "id": "imp_17",
+          "id": "imp_14",
           "type": "charge",
           "amount": 5000,
           "date": "2026-12-08",
@@ -307,45 +303,49 @@
       ]
     },
     {
-      "id": "imp_19",
+      "id": "imp_16",
       "name": "MOM MUNA",
       "createdAt": "2026-12-08",
+      "extra": 0,
+      "entries": []
+    },
+    {
+      "id": "imp_17",
+      "name": "Mom Nurse",
+      "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": []
     },
     {
       "id": "imp_1a",
-      "name": "Mom Nurse",
-      "createdAt": "2026-12-08",
-      "entries": []
-    },
-    {
-      "id": "imp_1d",
       "name": "MAMA CHIOMA",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
-          "id": "imp_1b",
+          "id": "imp_18",
           "type": "charge",
           "amount": 35000,
           "date": "2026-12-08",
           "note": ""
         },
         {
-          "id": "imp_1c",
+          "id": "imp_19",
           "type": "payment",
-          "amount": 6,
+          "amount": 6000,
           "date": "2026-12-08",
           "note": "part payment"
         }
       ]
     },
     {
-      "id": "imp_1f",
+      "id": "imp_1c",
       "name": "RUTH",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
-          "id": "imp_1e",
+          "id": "imp_1b",
           "type": "charge",
           "amount": 500,
           "date": "2026-12-08",
@@ -354,28 +354,44 @@
       ]
     },
     {
-      "id": "imp_1j",
+      "id": "imp_1f",
       "name": "MOM CHRISTABEL",
       "createdAt": "2026-12-08",
+      "extra": 2500,
       "entries": [
         {
-          "id": "imp_1g",
+          "id": "imp_1d",
           "type": "charge",
-          "amount": 16,
+          "amount": 16000,
           "date": "2026-12-08",
           "note": ""
         },
+        {
+          "id": "imp_1e",
+          "type": "charge",
+          "amount": 7500,
+          "date": "2026-12-08",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "imp_1g",
+      "name": "CALABAR",
+      "createdAt": "2026-12-08",
+      "extra": 0,
+      "entries": []
+    },
+    {
+      "id": "imp_1i",
+      "name": "MADAM EGG",
+      "createdAt": "2026-12-08",
+      "extra": 0,
+      "entries": [
         {
           "id": "imp_1h",
           "type": "charge",
-          "amount": 7.5,
-          "date": "2026-12-08",
-          "note": ""
-        },
-        {
-          "id": "imp_1i",
-          "type": "charge",
-          "amount": 2500,
+          "amount": 18000,
           "date": "2026-12-08",
           "note": ""
         }
@@ -383,117 +399,80 @@
     },
     {
       "id": "imp_1k",
-      "name": "CALABAR",
+      "name": "Faith",
       "createdAt": "2026-12-08",
-      "entries": []
+      "extra": 1000,
+      "entries": [
+        {
+          "id": "imp_1j",
+          "type": "charge",
+          "amount": 18000,
+          "date": "2026-12-08",
+          "note": ""
+        }
+      ]
     },
     {
-      "id": "imp_1m",
-      "name": "MADAM EGG",
+      "id": "imp_1n",
+      "name": "Tina",
       "createdAt": "2026-12-08",
+      "extra": 1100,
       "entries": [
         {
           "id": "imp_1l",
           "type": "charge",
-          "amount": 18000,
+          "amount": 20000,
+          "date": "2026-12-08",
+          "note": ""
+        },
+        {
+          "id": "imp_1m",
+          "type": "charge",
+          "amount": 2000,
           "date": "2026-12-08",
           "note": ""
         }
       ]
     },
     {
-      "id": "imp_1p",
-      "name": "Faith",
-      "createdAt": "2026-12-08",
-      "entries": [
-        {
-          "id": "imp_1n",
-          "type": "charge",
-          "amount": 18000,
-          "date": "2026-12-08",
-          "note": ""
-        },
-        {
-          "id": "imp_1o",
-          "type": "charge",
-          "amount": 1000,
-          "date": "2026-12-08",
-          "note": ""
-        }
-      ]
-    },
-    {
-      "id": "imp_1t",
-      "name": "Tina",
-      "createdAt": "2026-12-08",
-      "entries": [
-        {
-          "id": "imp_1q",
-          "type": "charge",
-          "amount": 20,
-          "date": "2026-12-08",
-          "note": ""
-        },
-        {
-          "id": "imp_1r",
-          "type": "charge",
-          "amount": 2,
-          "date": "2026-12-08",
-          "note": ""
-        },
-        {
-          "id": "imp_1s",
-          "type": "charge",
-          "amount": 1100,
-          "date": "2026-12-08",
-          "note": ""
-        }
-      ]
-    },
-    {
-      "id": "imp_1v",
+      "id": "imp_1o",
       "name": "Maama",
       "createdAt": "2026-12-08",
-      "entries": [
-        {
-          "id": "imp_1u",
-          "type": "charge",
-          "amount": 400,
-          "date": "2026-12-08",
-          "note": ""
-        }
-      ]
+      "extra": 400,
+      "entries": []
     },
     {
-      "id": "imp_1y",
+      "id": "imp_1r",
       "name": "Mama Daniel",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
-          "id": "imp_1w",
+          "id": "imp_1p",
           "type": "charge",
-          "amount": 20.3,
+          "amount": 20300,
           "date": "2026-12-08",
           "note": ""
         },
         {
-          "id": "imp_1x",
+          "id": "imp_1q",
           "type": "payment",
-          "amount": 4,
+          "amount": 4000,
           "date": "2026-12-08",
           "note": "part payment"
         }
       ]
     },
     {
-      "id": "imp_20",
+      "id": "imp_1t",
       "name": "Sis Anna",
       "createdAt": "2026-12-08",
+      "extra": 0,
       "entries": [
         {
-          "id": "imp_1z",
+          "id": "imp_1s",
           "type": "charge",
-          "amount": 15,
+          "amount": 15000,
           "date": "2026-12-08",
           "note": ""
         }
