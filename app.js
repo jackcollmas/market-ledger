@@ -663,9 +663,15 @@ function setupPWA() {
 
   let deferred = null;
   const installBtn = $('#installBtn');
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: minimal-ui)').matches ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith('android-app://') ||
+    localStorage.getItem('market-ledger:installed') === 'true';
   if (isStandalone) {
     installBtn.hidden = true;
+    installBtn.style.display = 'none';
     return;
   }
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -680,7 +686,11 @@ function setupPWA() {
     deferred = null;
     installBtn.hidden = true;
   });
-  window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+  window.addEventListener('appinstalled', () => {
+    localStorage.setItem('market-ledger:installed', 'true');
+    installBtn.hidden = true;
+    installBtn.style.display = 'none';
+  });
 }
 
 /* ============================================================
