@@ -616,6 +616,25 @@ function wire() {
   });
   $('#exportBtn').addEventListener('click', () => { menu.hidden = true; exportBackup(); });
   $('#importBtn').addEventListener('click', () => { menu.hidden = true; $('#importFile').click(); });
+  const starterBtn = $('#starterBackupBtn');
+  if (localStorage.getItem('market-ledger:starter-imported') === 'true') {
+    starterBtn.hidden = true;
+  }
+  starterBtn.addEventListener('click', async () => {
+    menu.hidden = true;
+    try {
+      const res = await fetch('market-ledger-import.json');
+      const parsed = await res.json();
+      if (!parsed || !Array.isArray(parsed.customers)) throw new Error('bad file');
+      state = { version: 1, customers: parsed.customers };
+      save(); render(); closeDetail();
+      localStorage.setItem('market-ledger:starter-imported', 'true');
+      starterBtn.hidden = true;
+      toast('Starter backup loaded');
+    } catch (e) {
+      toast('Could not load starter backup', { danger: true });
+    }
+  });
   $('#autoBackupBtn').addEventListener('click', () => {
     const next = !isAutoBackupEnabled();
     localStorage.setItem(AUTO_BACKUP_KEY, String(next));
