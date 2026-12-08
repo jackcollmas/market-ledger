@@ -50,7 +50,10 @@ function initials(name) {
 }
 
 const balanceOf = (c) =>
-  c.entries.reduce((sum, e) => sum + (e.type === 'payment' ? -e.amount : e.amount), 0);
+  c.entries.reduce((sum, e) => {
+    if (e.type === 'extra') return sum;
+    return sum + (e.type === 'payment' ? -e.amount : e.amount);
+  }, 0);
 
 const lastActivity = (c) =>
   c.entries.reduce((max, e) => (e.date > max ? e.date : max), '') || c.createdAt || '';
@@ -151,6 +154,7 @@ function cardEl(c) {
       <span class="card__sub">${count ? `${count} entr${count === 1 ? 'y' : 'ies'} · last ${prettyDate(lastActivity(c))}` : 'No records yet'}</span>
     </span>
     <span class="card__right">
+      ${(c.extra || 0) > 0 ? `<span class="extra-pill">Extra ${money(c.extra)}</span>` : ''}
       <span class="card__amount ${owed ? 'is-owed' : 'is-clear'}">${owed ? money(bal) : 'Settled'}</span>
       <i class="fa-solid fa-chevron-right card__chev"></i>
     </span>`;
@@ -187,7 +191,9 @@ function renderDetail() {
   const balEl = $('#detailBalance');
   balEl.textContent = owed ? money(bal) : (bal < 0 ? `${money(bal)} credit` : money(0));
   balEl.className = 'balance-card__value ' + (owed ? 'is-owed' : 'is-clear');
+  $('#detailExtra').textContent = money(c.extra || 0);
   $('#balanceEditRow').hidden = true;
+  $('#extraEditRow').hidden = true;
 
   const list = $('#historyList');
   list.innerHTML = '';
@@ -202,9 +208,11 @@ function renderDetail() {
   sorted.forEach((e) => {
     const li = document.createElement('li');
     li.className = `entry entry--${e.type}`;
-    const sign = e.type === 'charge' ? '+' : '−';
+    const isExtra = e.type === 'extra';
+    const sign = isExtra ? (e.delta < 0 ? '−' : '+') : (e.type === 'charge' ? '+' : '−');
+    const icon = isExtra ? 'fa-coins' : (e.type === 'charge' ? 'fa-arrow-down' : 'fa-arrow-up');
     li.innerHTML = `
-      <span class="entry__icon"><i class="fa-solid ${e.type === 'charge' ? 'fa-arrow-down' : 'fa-arrow-up'}"></i></span>
+      <span class="entry__icon"><i class="fa-solid ${icon}"></i></span>
       <span class="entry__body">
         <span class="entry__note">${escapeHtml(e.note || (e.type === 'charge' ? 'Charge' : 'Payment'))}</span>
         <span class="entry__date">${prettyDate(e.date)}${e.time ? ' • ' + escapeHtml(e.time) : ''}${e.edited ? ' • edited' : ''}</span>
@@ -526,6 +534,42 @@ function wire() {
     renderDetail();
     toast('Balance updated');
   });
+  // add/edit extra amount (hidden until pill is clicked)
+  $('#extraPillBtn').addEventListener('click', () => {
+    const c = state.customers.find((x) => x.id === ui.openId);
+    if (!c) return;
+    $('#extraEditInput').value = c.extra || 0;
+    $('#extraEditRow').hidden = false;
+    $('#extraEditInput').focus();
+  });
+
+  $('#extraCancelBtn').addEventListener('click', () => {
+    $('#extraEditRow').hidden = true;
+  });
+
+  $('#extraSaveBtn').addEventListener('click', () => {
+    const c = state.customers.find((x) => x.id === ui.openId);
+    if (!c) return;
+    const newExtra = Math.max(0, Number($('#extraEditInput').value) || 0);
+    const oldExtra = c.extra || 0;
+    const diff = Math.round((newExtra - oldExtra) * 100) / 100;
+    if (diff === 0) { $('#extraEditRow').hidden = true; return; }
+    c.extra = newExtra;
+    c.entries.push({
+      id: uid(),
+      type: 'extra',
+      amount: Math.abs(diff),
+      delta: diff,
+      date: todayISO(),
+      time: nowTime(),
+      note: diff > 0 ? `Added ${money(diff)} extra` : `−${money(Math.abs(diff))} from extra`,
+    });
+    save();
+    render();
+    renderDetail();
+    toast('Extra updated');
+  });
+
   let pendingConfirm = null;
   $('#deleteCustomerBtn').addEventListener('click', () => {
     const c = state.customers.find((x) => x.id === ui.openId);

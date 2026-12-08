@@ -86,11 +86,19 @@
           <button type="button" class="balance-card__edit" id="editBalanceBtn" aria-label="Edit balance" title="Edit balance">
             <i class="fa-solid fa-pen"></i>
           </button>
+          <button type="button" class="extra-pill extra-pill--btn" id="extraPillBtn" title="Add or edit extra">
+            Extra: <span id="detailExtra">₦0</span> <i class="fa-solid fa-pen"></i>
+          </button>
         </div>
         <div class="balance-edit-row" id="balanceEditRow" hidden>
           <input type="number" id="balanceEditInput" inputmode="decimal" step="any" placeholder="New balance" />
           <button type="button" class="primary-btn" id="balanceSaveBtn">Save</button>
           <button type="button" class="ghost-btn ghost-btn--surface" id="balanceCancelBtn">Cancel</button>
+        </div>
+        <div class="balance-edit-row" id="extraEditRow" hidden>
+          <input type="number" id="extraEditInput" inputmode="decimal" step="any" min="0" placeholder="Extra amount" />
+          <button type="button" class="primary-btn" id="extraSaveBtn">Save</button>
+          <button type="button" class="ghost-btn ghost-btn--surface" id="extraCancelBtn">Cancel</button>
         </div>
       </div>
 

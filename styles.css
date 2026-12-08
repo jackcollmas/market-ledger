@@ -938,3 +938,32 @@ input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
 }
+
+/* Yellow Extra pill & history entry */
+.extra-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  color: #facc15;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.extra-pill--btn {
+  cursor: pointer;
+  margin-left: 6px;
+}
+.extra-pill--btn:hover {
+  background: rgba(234, 179, 8, 0.25);
+}
+.entry--extra .entry__icon {
+  background: rgba(234, 179, 8, 0.15);
+  color: #facc15;
+}
+.entry--extra .entry__amount {
+  color: #facc15;
+}
