@@ -860,3 +860,49 @@ ul { margin: 0; padding: 0; list-style: none; }
   width: 100%;
   margin-top: 10px;
 }
+
+/* Quantity picker modal */
+.quick-note__btn {
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qty-dialog {
+  max-width: 340px;
+}
+.qty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.qty-btn {
+  height: 44px;
+  border: 1px solid var(--border, rgba(255,255,255,0.12));
+  border-radius: 10px;
+  background: var(--surface-2, rgba(255,255,255,0.06));
+  color: var(--text, #f5f7fa);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.qty-btn:hover {
+  background: var(--surface-3, rgba(255,255,255,0.12));
+}
+.qty-custom-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.qty-custom-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.12));
+  background: var(--bg, #0d1117);
+  color: var(--text, #f5f7fa);
+  font-size: 0.95rem;
+}

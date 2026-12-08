@@ -115,24 +115,7 @@
           </label>
         </div>
         <div class="quick-note-row" id="quickNoteRow">
-          <input type="text" id="quickQty" list="quickQtyList" class="select quick-note__select" placeholder="Qty" aria-label="Quantity" autocomplete="off" />
-          <datalist id="quickQtyList">
-            <option value="1/4">
-            <option value="1/2">
-            <option value="1">
-            <option value="1 1/4">
-            <option value="1 1/2">
-            <option value="2">
-            <option value="2 1/4">
-            <option value="2 1/2">
-            <option value="3">
-            <option value="3 1/4">
-            <option value="3 1/2">
-            <option value="4">
-            <option value="4 1/4">
-            <option value="4 1/2">
-            <option value="5">
-          </datalist>
+          <button type="button" id="quickQtyBtn" class="select quick-note__select quick-note__btn" aria-label="Quantity">Qty</button>
           <select id="quickItem" class="select quick-note__select" aria-label="Item">
             <option value="">Item</option>
             <option value="oil">Oil</option>
@@ -142,7 +125,6 @@
             <option value="">Type</option>
             <option value="white">White</option>
             <option value="buga">Buga</option>
-            <option value="hausa white">Hausa white</option>
           </select>
         </div>
         <div class="payment-method-row" id="paymentMethodRow" hidden>
@@ -211,6 +193,35 @@
       <div class="confirm__actions">
         <button type="button" class="ghost-btn ghost-btn--surface" id="confirmCancel">Cancel</button>
         <button type="button" class="danger-btn" id="confirmOk">Yes, clear everything</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Quantity picker modal -->
+  <div class="overlay" id="qtyOverlay" hidden>
+    <section class="dialog qty-dialog" role="dialog" aria-modal="true" aria-labelledby="qtyTitle">
+      <button type="button" class="sheet__close" id="qtyClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="qtyTitle" class="dialog__title">Select quantity</h2>
+      <div class="qty-grid" id="qtyGrid">
+        <button type="button" class="qty-btn" data-qty="1/4">1/4</button>
+        <button type="button" class="qty-btn" data-qty="1/2">1/2</button>
+        <button type="button" class="qty-btn" data-qty="1">1</button>
+        <button type="button" class="qty-btn" data-qty="1 1/4">1 1/4</button>
+        <button type="button" class="qty-btn" data-qty="1 1/2">1 1/2</button>
+        <button type="button" class="qty-btn" data-qty="2">2</button>
+        <button type="button" class="qty-btn" data-qty="2 1/4">2 1/4</button>
+        <button type="button" class="qty-btn" data-qty="2 1/2">2 1/2</button>
+        <button type="button" class="qty-btn" data-qty="3">3</button>
+        <button type="button" class="qty-btn" data-qty="3 1/4">3 1/4</button>
+        <button type="button" class="qty-btn" data-qty="3 1/2">3 1/2</button>
+        <button type="button" class="qty-btn" data-qty="4">4</button>
+        <button type="button" class="qty-btn" data-qty="4 1/4">4 1/4</button>
+        <button type="button" class="qty-btn" data-qty="4 1/2">4 1/2</button>
+        <button type="button" class="qty-btn" data-qty="5">5</button>
+      </div>
+      <div class="qty-custom-row">
+        <input type="text" id="qtyCustomInput" placeholder="Custom qty (e.g. 6, 3/4)" autocomplete="off" />
+        <button type="button" class="primary-btn" id="qtyCustomApply">Apply</button>
       </div>
     </section>
   </div>

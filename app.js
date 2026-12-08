@@ -12,7 +12,7 @@ const LAST_BACKUP_KEY = 'market-ledger:last-auto-backup';
    State
    ============================================================ */
 let state = { version: 1, customers: [] };
-let ui = { query: '', sort: 'recent', openId: null, entryType: 'charge', editingEntryId: null, paymentMethod: 'Cash' };
+let ui = { query: '', sort: 'recent', openId: null, entryType: 'charge', editingEntryId: null, paymentMethod: 'Cash', quickQty: '' };
 
 /* ============================================================
    Helpers
@@ -408,23 +408,45 @@ function wire() {
   });
 
   // add entry
-  const quickQty = $('#quickQty');
+  const quickQtyBtn = $('#quickQtyBtn');
   const quickItem = $('#quickItem');
   const quickEgusiType = $('#quickEgusiType');
+  const qtyOverlay = $('#qtyOverlay');
 
   function syncQuickNote() {
     const isEgusi = quickItem.value === 'egusi';
     quickEgusiType.hidden = !isEgusi;
     if (!isEgusi) quickEgusiType.value = '';
     const parts = [];
-    if (quickQty.value) parts.push(quickQty.value);
+    if (ui.quickQty) parts.push(ui.quickQty);
     if (quickItem.value) parts.push(quickItem.value);
     if (isEgusi && quickEgusiType.value) parts.push(`(${quickEgusiType.value})`);
     if (parts.length) $('#entryNote').value = parts.join(' ');
   }
 
-  quickQty.addEventListener('input', syncQuickNote);
-  quickQty.addEventListener('change', syncQuickNote);
+  function setQuickQty(val) {
+    ui.quickQty = val;
+    quickQtyBtn.textContent = val || 'Qty';
+    syncQuickNote();
+  }
+
+  quickQtyBtn.addEventListener('click', () => {
+    $('#qtyCustomInput').value = ui.quickQty || '';
+    qtyOverlay.hidden = false;
+  });
+  $('#qtyClose').addEventListener('click', () => { qtyOverlay.hidden = true; });
+  qtyOverlay.addEventListener('click', (e) => { if (e.target.id === 'qtyOverlay') qtyOverlay.hidden = true; });
+  $('#qtyGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-qty]');
+    if (!btn) return;
+    setQuickQty(btn.dataset.qty);
+    qtyOverlay.hidden = true;
+  });
+  $('#qtyCustomApply').addEventListener('click', () => {
+    setQuickQty($('#qtyCustomInput').value.trim());
+    qtyOverlay.hidden = true;
+  });
+
   quickItem.addEventListener('change', syncQuickNote);
   quickEgusiType.addEventListener('change', syncQuickNote);
 
@@ -445,7 +467,7 @@ function wire() {
       addEntry(ui.openId, ui.entryType, amt, $('#entryDate').value, noteVal);
     }
     $('#entryAmount').value = ''; $('#entryNote').value = '';
-    quickQty.value = ''; quickItem.value = ''; quickEgusiType.value = ''; quickEgusiType.hidden = true;
+    setQuickQty(''); quickItem.value = ''; quickEgusiType.value = ''; quickEgusiType.hidden = true;
   });
 
   // edit or delete entry (delegated)
@@ -625,7 +647,7 @@ function wire() {
 
   // escape closes overlays
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeDetail(); addOverlay.hidden = true; $('#confirmOverlay').hidden = true; calcOverlay.hidden = true; menu.hidden = true; }
+    if (e.key === 'Escape') { closeDetail(); addOverlay.hidden = true; $('#confirmOverlay').hidden = true; calcOverlay.hidden = true; qtyOverlay.hidden = true; menu.hidden = true; }
   });
 }
 
