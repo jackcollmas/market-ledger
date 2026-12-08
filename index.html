@@ -120,7 +120,7 @@
           </label>
           <label class="field">
             <span>Date</span>
-            <input type="date" id="entryDate" required />
+            <input type="text" id="entryDate" readonly class="date-input" required />
           </label>
         </div>
         <div class="quick-note-row" id="quickNoteRow">
@@ -181,7 +181,7 @@
           </label>
           <label class="field">
             <span>Date</span>
-            <input type="date" id="newDate" />
+            <input type="text" id="newDate" readonly class="date-input" />
           </label>
         </div>
         <label class="field">
@@ -202,6 +202,25 @@
       <div class="confirm__actions">
         <button type="button" class="ghost-btn ghost-btn--surface" id="confirmCancel">Cancel</button>
         <button type="button" class="danger-btn" id="confirmOk">Yes, clear everything</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Date Picker modal -->
+  <div class="overlay" id="dateOverlay" hidden>
+    <section class="dialog date-dialog" role="dialog" aria-modal="true" aria-labelledby="dateModalTitle">
+      <div class="date-picker__head">
+        <button type="button" class="date-picker__nav" id="datePrevBtn" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+        <h2 id="dateModalTitle" class="date-picker__title">December 2026</h2>
+        <button type="button" class="date-picker__nav" id="dateNextBtn" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="date-picker__weekdays">
+        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+      </div>
+      <div class="date-picker__grid" id="dateGrid"></div>
+      <div class="date-picker__foot">
+        <button type="button" class="ghost-btn ghost-btn--surface" id="dateTodayBtn">Today</button>
+        <button type="button" class="ghost-btn ghost-btn--surface" id="dateCancelBtn">Cancel</button>
       </div>
     </section>
   </div>

@@ -986,3 +986,90 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.85);
   cursor: pointer;
 }
+
+/* Custom Date Picker */
+.date-input {
+  cursor: pointer;
+}
+.date-dialog {
+  max-width: 340px;
+}
+.date-picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.date-picker__title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+.date-picker__nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.12));
+  background: var(--surface-2, rgba(255,255,255,0.06));
+  color: var(--text, #f5f7fa);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.date-picker__nav:hover {
+  background: var(--surface-3, rgba(255,255,255,0.12));
+}
+.date-picker__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted, #94a3b8);
+  margin-bottom: 8px;
+}
+.date-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.date-picker__day {
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text, #f5f7fa);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.date-picker__day:hover {
+  background: var(--surface-2, rgba(255,255,255,0.08));
+}
+.date-picker__day.is-out {
+  color: var(--muted, #64748b);
+  opacity: 0.45;
+}
+.date-picker__day.is-today {
+  border-color: rgba(34, 197, 94, 0.5);
+  color: var(--accent, #22c55e);
+  font-weight: 700;
+}
+.date-picker__day.is-selected {
+  background: var(--accent, #22c55e);
+  color: #0b1116;
+  font-weight: 700;
+}
+.date-picker__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+.date-picker__foot .ghost-btn {
+  flex: 1;
+  justify-content: center;
+}

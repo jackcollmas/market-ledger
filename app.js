@@ -697,9 +697,102 @@ function wire() {
     calcOverlay.hidden = true;
   });
 
+  // custom date picker
+  const dateOverlay = $('#dateOverlay');
+  let dateTargetInput = null;
+  let pickerYear = new Date().getFullYear();
+  let pickerMonth = new Date().getMonth();
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function toISO(y, m, d) { return `${y}-${pad2(m + 1)}-${pad2(d)}`; }
+
+  function renderDatePicker() {
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    $('#dateModalTitle').textContent = `${monthNames[pickerMonth]} ${pickerYear}`;
+    const grid = $('#dateGrid');
+    grid.innerHTML = '';
+
+    const firstDay = new Date(pickerYear, pickerMonth, 1).getDay();
+    const daysInMonth = new Date(pickerYear, pickerMonth + 1, 0).getDate();
+    const prevDays = new Date(pickerYear, pickerMonth, 0).getDate();
+    const todayStr = todayISO();
+    const selectedStr = dateTargetInput ? dateTargetInput.value : '';
+
+    for (let i = firstDay - 1; i >= 0; i--) {
+      const d = prevDays - i;
+      const pm = pickerMonth === 0 ? 11 : pickerMonth - 1;
+      const py = pickerMonth === 0 ? pickerYear - 1 : pickerYear;
+      const iso = toISO(py, pm, d);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'date-picker__day is-out' + (iso === selectedStr ? ' is-selected' : '');
+      b.textContent = d;
+      b.dataset.iso = iso;
+      grid.appendChild(b);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = toISO(pickerYear, pickerMonth, d);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'date-picker__day' + (iso === todayStr ? ' is-today' : '') + (iso === selectedStr ? ' is-selected' : '');
+      b.textContent = d;
+      b.dataset.iso = iso;
+      grid.appendChild(b);
+    }
+
+    const totalCells = firstDay + daysInMonth;
+    const rem = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+    for (let d = 1; d <= rem; d++) {
+      const nm = pickerMonth === 11 ? 0 : pickerMonth + 1;
+      const ny = pickerMonth === 11 ? pickerYear + 1 : pickerYear;
+      const iso = toISO(ny, nm, d);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'date-picker__day is-out' + (iso === selectedStr ? ' is-selected' : '');
+      b.textContent = d;
+      b.dataset.iso = iso;
+      grid.appendChild(b);
+    }
+  }
+
+  function openDatePicker(inputEl) {
+    dateTargetInput = inputEl;
+    const val = inputEl.value || todayISO();
+    const [y, m] = val.split('-').map(Number);
+    if (y && m) { pickerYear = y; pickerMonth = m - 1; }
+    renderDatePicker();
+    dateOverlay.hidden = false;
+  }
+
+  $('#entryDate').addEventListener('click', () => openDatePicker($('#entryDate')));
+  $('#newDate').addEventListener('click', () => openDatePicker($('#newDate')));
+  $('#datePrevBtn').addEventListener('click', () => {
+    pickerMonth--;
+    if (pickerMonth < 0) { pickerMonth = 11; pickerYear--; }
+    renderDatePicker();
+  });
+  $('#dateNextBtn').addEventListener('click', () => {
+    pickerMonth++;
+    if (pickerMonth > 11) { pickerMonth = 0; pickerYear++; }
+    renderDatePicker();
+  });
+  $('#dateGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-iso]');
+    if (!btn || !dateTargetInput) return;
+    dateTargetInput.value = btn.dataset.iso;
+    dateOverlay.hidden = true;
+  });
+  $('#dateTodayBtn').addEventListener('click', () => {
+    if (dateTargetInput) dateTargetInput.value = todayISO();
+    dateOverlay.hidden = true;
+  });
+  $('#dateCancelBtn').addEventListener('click', () => { dateOverlay.hidden = true; });
+  dateOverlay.addEventListener('click', (e) => { if (e.target.id === 'dateOverlay') dateOverlay.hidden = true; });
+
   // escape closes overlays
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeDetail(); addOverlay.hidden = true; $('#confirmOverlay').hidden = true; calcOverlay.hidden = true; qtyOverlay.hidden = true; menu.hidden = true; }
+    if (e.key === 'Escape') { closeDetail(); addOverlay.hidden = true; $('#confirmOverlay').hidden = true; calcOverlay.hidden = true; qtyOverlay.hidden = true; dateOverlay.hidden = true; menu.hidden = true; }
   });
 }
 
