@@ -976,3 +976,13 @@ input[type="number"] {
   color: #facc15;
   margin-top: 2px;
 }
+
+/* Dark theme for date input & native calendar popup */
+:root,
+input[type="date"] {
+  color-scheme: dark;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  cursor: pointer;
+}
